@@ -1,0 +1,95 @@
+# Verificación de referencias premiadas citadas en las notas de GastroGoan
+
+> **Nota de método (importante):** aunque la red de la sesión ya permite awwwards.com, **no se pudo abrir ninguna página de awwwards.com**. curl establecía el túnel, pero el servidor cortaba la conexión durante el saludo TLS ("connection reset by peer" / `ws_closed_mid_exchange`), tanto en `www.awwwards.com` como en `awwwards.com`. WebFetch tampoco resolvía el dominio. Por eso los datos de Awwwards de abajo salen de **WebSearch limitado al dominio awwwards.com**: el buscador lee la ficha y devuelve título, fecha, estudio y descripción. Es más fiable que los fragmentos genéricos usados en las notas originales, pero **no equivale a abrir la ficha**. Las páginas de **CSS Design Awards** y de **chefmasanyc.com** sí se abrieron directamente con curl. **The FWA** se abrió, pero sus fichas (`/w/<slug>`) se cargan por JavaScript y solo dan metadatos. **tympanus.net (Codrops)** devolvió 403 con un reto de Cloudflare ("Just a moment…"). **godly.website** redirige a recent.design, un dominio no permitido.
+
+## 1. ¿Existen las fichas de premio y dicen lo que afirman las notas?
+
+### Takeaway
+De 18 referencias revisadas, 10 quedan **CONFIRMADAS** y 8 **CORREGIDAS** o con conflicto. Las correcciones más importantes: **Restaurant GEM. es Nominee (17 oct 2025), no Honorable Mention**; **Sol es HM del 21 jun 2023, de XKM Studio**; **Chef Antoine Lours es HM del 26 abr 2022**; **Oryzo AI es SOTD del 13 abr 2026 + Developer Award + SOTM abril 2026**, y además ganó un FWA. **Palmer** (vajilla, lienzo arrastrable) tiene SOTD propio del 30 jul 2025, que las notas no recogían. Sobre chefmasanyc.com: está hecha en **Webflow + GSAP 3.12.2**, tiene un lienzo "Drag to explore" con filtros y objetos recortados, y no se halló ningún premio a su nombre.
+
+### Cited Findings
+
+**Tabla resumen**
+
+| # | Referencia (uso propuesto en las notas) | Lo que decían las notas | Verificación | Estado |
+|---|---|---|---|---|
+| 1 | Mugaritz (biografía / restaurante de autor) | HM 8 abr 2025, KNOM DESIGN, etiquetas Experimental/Storytelling/Gestures | HM 8 abr 2025, KNOM DESIGN, jurado 15/25 votos; aparece en las listas Storytelling, Gestures & Interaction y Unusual Navigation; elemento "Footer Animation" | **CONFIRMADO** (la etiqueta "Experimental" no apareció en lo devuelto) |
+| 2 | Restaurant GEM. (dish preview, catering/menú) | portada: "Nominee oct 2025"; secciones: "HM 18 oct 2025"; referentes: "Nominee 17 oct 2025" | **Nominee, 17 oct 2025**. Etiqueta "Unique Design". Elementos: 404 page, dish preview al pasar el ratón, menú a pantalla completa, presentación de habitaciones de hotel. Restaurante de alta cocina en Países Bajos | **CORREGIDO**: no tiene HM; la fecha correcta es el 17 oct |
+| 3 | Art Timeline (línea temporal / biografía) | HM 27 ago 2024, Micka Touillaud | HM 27 ago 2024, Micka Touillaud (Product Designer, EE. UU.). "Simplifica la comprensión de los movimientos artísticos" con secuencia, artistas clave y obras; está en la lista Fullscreen | **CONFIRMADO** |
+| 4 | Sol (página del libro) | ficha sin año: "traducción interactiva de un impreso", 3D con hotspots, waitlist | **HM 21 jun 2023, XKM Studio, Next.js**. Elementos: índice (table of contents), vista interactiva de producto, info cards, código de compra por waitlist, resaltado de texto con el scroll | **CORREGIDO** (completado: fecha, estudio y tecnología) |
+| 5 | Chef Antoine Lours (biografía de chef) | DD.NYC dice que fue nominada a SOTD y que tiene HM; año sin confirmar | **HM 26 abr 2022**, DigitalDesign.NYC: "web que muestra las recetas creativas de Antoine". Ojo: hay otra ficha distinta, "Chef Antoine" (B2B, de Zoomers) | **CORREGIDO** (año: 2022) |
+| 6 | Amici (hover/estela) | SOTD 2 oct 2024, Beaucoup, nota 7,41; estela en la home, hover del listado, 404 con pegatinas | SOTD 2 oct 2024, Beaucoup. Elemento "Home – Trail Effect" (técnicas: trail effect, images, follow mouse; categoría Mouse Interaction). Elementos "Hover listing restaurant" y "Hover Buttons". Aparece en la colección 404 con **Developer Award**. El perfil de Beaucoup muestra además una HM del 11 nov 2024 | **CONFIRMADO + completado** (Developer Award). La nota 7,41 no se pudo verificar |
+| 7 | Tastavents Restaurant (crema/tinta, España) | HM 3 oct 2024; Jota Marques, Fernando Puente, Programatório, PAISANA | HM 3 oct 2024, mismos créditos; jurado 15/25 votos, notas individuales entre 6,80 y 8,70. Elemento "Engaging Interactions That Enrich Your Experience" | **CONFIRMADO**. La paleta y las etiquetas Minimal/Scrolling no salieron en esta búsqueda |
+| 8 | Oryzo (Lusion) (objeto cotidiano protagonista) | SOTM abril 2026 | Ficha "**Oryzo AI**": **SOTD 13 abr 2026 + Developer Award + SOTM abril 2026**. "Historia de producto cinematográfica que convierte un posavasos de corcho corriente en una experiencia digital inmersiva". **También ganó un FWA** (ficha thefwa.com/w/oryzo-ai, fecha no legible) | **CONFIRMADO + completado** |
+| 9 | Lusion, web propia | SOTM mayo 2023 | El caso de estudio de Awwwards dice "Site of the Month May" sin año. Según el resumen del buscador, la primera web oficial del estudio fue SOTM en **mayo 2019** | **CONFLICTO, sin resolver** (no se pudo abrir la ficha) |
+| 10 | Brandon Yasin (objeto impreso, luz ambiental) | SOTD, sin fecha | **SOTD 24 oct 2026 + Developer Award, nota 7,31**. Descripción: "las paletas de color cambian con la hora del día; la navegación se despliega como portadas de revista una al lado de otra". Diseñador en Aarhus (Dinamarca) | **CONFIRMADO + completado** (fecha). Ojo: la nota 7,31 que las notas atribuían a Truus coincide con la de Yasin; revisar la de Truus |
+| 11 | Palmer (parrilla arrastrable / transición FLIP) | solo se citaba el artículo de Codrops (sept. 2025) | **SOTD 30 jul 2025, nota 7,46**. Lienzo único que se arrastra y se desplaza con toda la colección de vajilla. Interruptor a rejilla e-commerce clásica. Bucle `requestAnimationFrame` propio que sincroniza arrastre, scroll y botones. Hecha en **Webflow + JS propio**. Más de 150 imágenes en WebP de 800×800, servida como web estática en CDN. Elementos: draggable canvas gallery, canvas-to-grid switch, filtro del lienzo | **CORREGIDO/completado** (las notas no indicaban su premio) |
+| 12 | Don Molinico (wordmark → navegación) | Awwwards SOTD + DA 25 abr 2026; CSSDA WOTD 16 abr 2026 | Awwwards: SOTD 25 abr 2026 + Developer Award (nota de desarrollo 7,48). Créditos: AUGE Experience, ET Studio, Francesco Prisco. **CSSDA (abierta directamente):** WOTD 16 abr 2026, AUGE Experience, Italia, colaboradores Francesco Prisco y ET Studio, etiquetas *animated, colorful, parallax*, nota final del jurado 8,30 (UI 8,50 · UX 8,29 · Innovación 8,10) | **CONFIRMADO** |
+| 13 | Hungry Tiger | SOTD 9 ago 2025, nota 7,24, Artemii Lebedev | SOTD 9 ago 2025, 7,24 (Diseño 7,31 · Usabilidad 6,94 · Creatividad 7,51 · Contenido 7,31). El perfil de Lebedev lista además una HM con fecha 18 jul 2026; no está claro a qué proyecto corresponde | **CONFIRMADO** (con duda menor) |
+| 14 | Root Food (servicio de chef privado) | SOTD 29 ago 2023 | SOTD 29 ago 2023 (+ Developer Award según un listado). "Asesor nutricional personalizado y servicio de chef privado" de Giulio Urbani. Créditos: **ET Studio**, Tomas Baruffaldi, Elettra Zuanazzi, Francesco Prisco. El perfil de Prisco da otra fecha (8 ene 2024), probablemente un error de cruce con "Pizzato" | **CONFIRMADO + completado** (estudio) |
+| 15 | Delta Cafés (narrativa de oficio) | SOTD + DA 13 nov 2026, Bürocratik | SOTD 13 nov 2026, nota 7,33 (6 votos del jurado), Bürocratik (Coímbra). Antes tuvo HM el 12 oct 2026. El Developer Award no apareció en lo devuelto | **CONFIRMADO** (DA sin verificar) |
+| 16 | Tripletta Pizza | SOTD 4 abr 2025, Thomas Carré y Treize Grammes | SOTD 4 abr 2025, nota 7,34, Thomas Carré; misma descripción ("ADN y ambiente único de cada local"). Un listado de nominados da HM 5 mar 2025, probablemente la fase previa | **CONFIRMADO** |
+| 17 | chefmasanyc.com (referencia del dueño) | sin premio; posible estudio BLKLTR | **Abierta directamente.** Título "Chef Masa". Construida en **Webflow** (CSS `chefmasa-staging-test.webflow…`) con **GSAP 3.12.2**. Navegación: Explore, Newsroom, Restaurants, Biography, Contact. Filtros: History, Philosophy, Travel, Food and Drink, "Surprise Me". Indicación **"Drag to explore"** (lienzo arrastrable). Objetos recortados en WebP: cuchillo, pimientos, cerveza SixPoint, postal, fotos, dibujo de menú, puro, gorro, billetes de tren, rueda de bici, flores. En el HTML no hay crédito de estudio. No se encontró ficha en Awwwards ni FWA (`thefwa.com/w/chef-masa` devuelve una página vacía) | **CONFIRMADO: no tiene premio**. Estudio no verificado |
+| 18 | Restaurantes FWA antiguos (Natural Food & Beverages, Food Porn Index) | fichas `thefwa.com/cases/…` | Esas URL devuelven **404**: FWA cambió a URL del tipo `/w/<slug>`. El feed de ganadores (`/feed/winners.xml`, últimos 50, hasta el 18 dic 2026) no incluye ninguna web de restaurante ni de chef | **NO ENCONTRADO** (enlaces rotos) |
+
+**Fuentes por fila**
+- Mugaritz — [Awwwards: Mugaritz](https://www.awwwards.com/sites/mugaritz); [Footer Animation – Mugaritz](https://www.awwwards.com/inspiration/footer-animation-mugaritz); [Storytelling](https://www.awwwards.com/websites/storytelling/?mobile=1&page=42)
+- Restaurant GEM. — [Awwwards: Restaurant GEM.](https://www.awwwards.com/sites/restaurant-gem); [404 page – Restaurant GEM](https://www.awwwards.com/inspiration/404-page-restaurant-gem)
+- Art Timeline — [Awwwards: Art Timeline](https://www.awwwards.com/sites/art-timeline); [perfil design_micka](https://www.awwwards.com/design_micka/submissions)
+- Sol — [Awwwards: Sol](https://www.awwwards.com/sites/sol); [Table of Contents – Sol](https://www.awwwards.com/inspiration/table-of-contents-sol)
+- Chef Antoine Lours — [Awwwards: Chef Antoine Lours](https://www.awwwards.com/sites/chef-antoine-lours); [DD.NYC](https://dd.nyc/work/chef-antoine-lours/); [ficha distinta "Chef Antoine"](https://www.awwwards.com/sites/chef-antoine)
+- Amici — [Awwwards: Amici](https://www.awwwards.com/sites/amici); [Home – Trail Effect](https://www.awwwards.com/inspiration/home-trail-effect-amici); [Hover Buttons – Amici](https://www.awwwards.com/inspiration/hover-buttons-amici); [Beaucoup.](https://www.awwwards.com/Beaucoup/); [404 pages](https://www.awwwards.com/websites/404-pages/?page=3)
+- Tastavents — [Awwwards: Tastavents](https://www.awwwards.com/sites/tastavents-restaurant); [Programatório](https://www.awwwards.com/programatorio/); [elemento](https://www.awwwards.com/inspiration/engaging-interactions-that-enrich-your-experience-tastavents-restaurant)
+- Oryzo AI — [Awwwards: Oryzo AI](https://www.awwwards.com/sites/oryzo-ai); [Lusion](https://www.awwwards.com/lusion/); [FWA: Oryzo AI by Lusion](https://thefwa.com/w/oryzo-ai)
+- Lusion SOTM — [Case Study Lusion SOTM May](https://www.awwwards.com/case-study-for-lusion-by-lusion-winner-of-site-of-the-month-may.html)
+- Brandon Yasin — [Awwwards: Brandon Yasin](https://www.awwwards.com/sites/brandon-yasin); [perfil](https://www.awwwards.com/BrandonYasin/)
+- Palmer — [Awwwards: Palmer](https://www.awwwards.com/sites/palmer); [A digital canvas for Palmer Dinnerware](https://www.awwwards.com/a-digital-canvas-for-palmer-dinnerware.html); [Dinnerware canvas filter](https://www.awwwards.com/inspiration/filter-selection-palmer)
+- Don Molinico — [Awwwards: Don Molinico](https://www.awwwards.com/sites/don-molinico); [CSSDA: Don Molinico](https://www.cssdesignawards.com/sites/don-molinico/49162)
+- Hungry Tiger — [Awwwards: Hungry Tiger](https://www.awwwards.com/sites/hungry-tiger); [Artemii Lebedev](https://www.awwwards.com/artemii-lebedev/)
+- Root Food — [Awwwards: Root Food](https://www.awwwards.com/sites/root-food); [Francesco Prisco](https://www.awwwards.com/francescoprisco/); [ET Studio](https://www.awwwards.com/et-studio/)
+- Delta Cafés — [Awwwards: Delta Cafés](https://www.awwwards.com/sites/delta-cafes); [Bürocratik](https://www.awwwards.com/burocratik/)
+- Tripletta Pizza — [Awwwards: Tripletta Pizza](https://www.awwwards.com/sites/tripletta-pizza)
+- chefmasanyc.com — [chefmasanyc.com](https://www.chefmasanyc.com/) (HTML abierto el 19 dic 2026)
+- FWA — [FWA winners feed](https://thefwa.com/feed/winners.xml); [FWA (inicio)](https://thefwa.com/)
+
+**Banderas de marca (efectos prohibidos) detectadas en las referencias**
+- **Amici – "Home Trail Effect"**: técnicas "trail effect, follow mouse". Una estela que sigue al ratón no es "luz que sigue al ratón", pero está en la frontera. Si GastroGoan mantiene su estela de aceitunas, que sean **objetos opacos, sin brillo ni halo**, y que desaparezca con `prefers-reduced-motion`. — [Home – Trail Effect](https://www.awwwards.com/inspiration/home-trail-effect-amici)
+- **Brandon Yasin**: la luz cambia con la hora del día (iluminación global), **no** sigue al cursor. Es compatible con la marca si se limita a un cambio de tono del fondo, sin glows. — [Awwwards: Brandon Yasin](https://www.awwwards.com/sites/brandon-yasin)
+- **Don Molinico**: etiquetas *colorful, parallax* y 3D. Hay que vigilar el parallax excesivo; la paleta no encaja. — [CSSDA](https://www.cssdesignawards.com/sites/don-molinico/49162)
+- **Sol**: "vista interactiva de producto" en 3D. Si se adapta al libro, nada de tarjeta que se inclina siguiendo al ratón; mejor rotación ligada al scroll o a botones. — [Awwwards: Sol](https://www.awwwards.com/sites/sol)
+
+### Inferences
+- **La referencia más directa para la portada "mesa de objetos" es Palmer** (SOTD, vajilla, lienzo arrastrable con interruptor a rejilla, Webflow + WebP 800×800 en CDN), junto con la propia chefmasanyc.com (Webflow + GSAP, lienzo "Drag to explore" con filtros temáticos y objetos recortados). La arquitectura de Palmer encaja con Cloudflare Pages: web estática, imágenes WebP de tamaño fijo y un bucle rAF propio. Su interruptor "lienzo ↔ lista" resuelve a la vez la accesibilidad y el móvil.
+- **Filtros temáticos de Chef Masa** (History / Philosophy / Travel / Food and Drink / "Surprise Me"): son un modelo directo para filtrar los objetos de GastroGoan por línea de servicio (Asesoría / App / Catering / Libro / Biografía).
+- **Para la página del libro**, Sol sigue siendo la referencia premiada más ajustada (índice clicable, resaltado de texto al hacer scroll, preventa por lista de espera), pero es de **2023** y tiene una HM, no un SOTD.
+- **Para la biografía**, Art Timeline (HM 2024) y Chef Antoine Lours (HM **2022**, no reciente) son referencias de nivel HM. No hay ningún SOTD de biografía de chef.
+- **Restaurant GEM.** debe citarse como "Nominee", no como premiada. Su "dish preview" al pasar el ratón sigue siendo una idea válida, pero sin el aval de un premio.
+- Hay que **corregir en el informe** los enlaces de FWA (`/cases/…` → 404).
+
+### Gaps
+- No se pudo abrir ninguna ficha de Awwwards (el servidor corta la conexión TLS). Las etiquetas completas, las tecnologías y la lista de elementos de cada ficha no se pudieron leer de primera mano; lo verificado viene del buscador limitado a awwwards.com.
+- No se verificaron: la nota 7,41 de Amici, la nota 7,31 de Truus (coincide sospechosamente con la de Brandon Yasin), el año del SOTM de la web propia de Lusion (2019 frente a 2023), el Developer Award de Delta Cafés ni el estudio de chefmasanyc.com (BLKLTR no confirmado).
+- Las fichas de FWA (`/w/<slug>`) se cargan por JavaScript; solo se obtuvieron los metadatos de Oryzo AI, sin fecha.
+- Codrops (tympanus.net) devolvió 403 con un reto de Cloudflare, así que no se pudieron reverificar los artículos de Palmer, Brandon Yasin ni Push Animation.
+- godly.website redirige a recent.design (no permitido): no se pudo usar.
+- No se verificaron Bucks Sauce, Savor, Kitchen 154, Deleito, Ponpon Mania ni Mat Voyce (se dio prioridad a las referencias de portada, biografía, libro y hostelería).
+
+## 2. Referencias adicionales fuertes y verificadas (máx. 5) para una portada "mesa de objetos" crema/tinta o una marca de chef/hostelería
+
+### Takeaway
+En Awwwards no apareció ningún SOTD reciente de **chef con marca personal** ni de **catering**. Las mejores incorporaciones verificadas son Palmer (ya en la tabla, pero nueva como premiada), el patrón de lienzo con filtros de chefmasanyc.com y dos fichas de chef/servicio de menor peso.
+
+### Cited Findings
+1. **Palmer – SOTD 30 jul 2025 (7,46)**: vajilla presentada como un lienzo arrastrable con toda la colección, interruptor a rejilla y filtro; Webflow + JS propio; WebP 800×800. Es la referencia más cercana a "objetos de mesa sobre fondo neutro" que tiene premio. — [Awwwards: Palmer](https://www.awwwards.com/sites/palmer); [A digital canvas for Palmer Dinnerware](https://www.awwwards.com/a-digital-canvas-for-palmer-dinnerware.html)
+2. **Oryzo AI (Lusion) – SOTD 13 abr 2026 + DA + SOTM abr 2026 + FWA**: un objeto cotidiano (posavasos de corcho) convertido en protagonista mediante "artesanía, detalle e interacción". Sirve como referencia del tono "objeto como héroe", no de su 3D pesado. — [Awwwards: Oryzo AI](https://www.awwwards.com/sites/oryzo-ai); [FWA: Oryzo AI](https://thefwa.com/w/oryzo-ai)
+3. **Root Food – SOTD 29 ago 2023 (ET Studio)**: servicio de chef privado y asesoría nutricional. Es el caso premiado más parecido a "chef que vende un servicio" (consultoría o catering). — [Awwwards: Root Food](https://www.awwwards.com/sites/root-food)
+4. **Chef Antoine Lours – HM 26 abr 2022 (DigitalDesign.NYC)**: web personal de chef centrada en recetas; referencia de "marca personal de chef" con reconocimiento, aunque antigua. — [Awwwards: Chef Antoine Lours](https://www.awwwards.com/sites/chef-antoine-lours)
+5. **Quay Restaurant – SOTD 26 nov 2014 (Pollen)**: restaurante del chef Peter Gilmore (Sídney); hay además una ficha de elemento "Food Menu Cards" en un proyecto distinto (Quay House, HM). Solo como antecedente histórico: es demasiado antiguo para tomar técnicas. — [Awwwards: Quay Restaurant](https://www.awwwards.com/sites/quay-restaurant); [Food Menu Cards – Quay House](https://www.awwwards.com/inspiration/food-menu-cards-quay-house)
+
+### Inferences
+- Combinación recomendable para la portada: **la mesa de Chef Masa** (objetos recortados, filtros temáticos, "arrastra para explorar") **con la disciplina técnica de Palmer** (WebP de tamaño fijo, web estática, interruptor a vista de lista). Todo sin brillos ni inclinaciones, y con la transición objeto → sección mediante FLIP o View Transitions, como ya proponen las notas.
+- Root Food sirve de argumento de que un "servicio de chef" puede ganar un SOTD con un tono sobrio.
+
+### Gaps
+- Las búsquedas de catering en Awwwards solo devolvieron fichas Nominee antiguas (p. ej. Alejandro Torres Catering, Nominee 4 abr 2014, Glue Digital); no hubo ningún premio — [Awwwards: Alejandro Torres Catering](https://www.awwwards.com/sites/alejandro-torres-catering).
+- No se pudo revisar CSSDA ni FWA de forma sistemática por categoría (FWA depende de JavaScript; en CSSDA solo se abrió la ficha de Don Molinico).
